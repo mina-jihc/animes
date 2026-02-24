@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animes</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .izdeu {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        justify-self: center;
+        padding: 40px;
+        background-color: rgb(192, 253, 233);
+      }
+      .main {
+        display: grid;
+        grid-template-columns: repeat(4, 280px);
+        align-items: center;
+        gap: 20px;
+        padding: 40px 100px;
+      }
+      .card {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        height: 340px;
+      }
+      input {
+        border: 2px solid black;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: transparent;
+      }
+      button {
+        background-color: aliceblue;
+        border: 2px solid black;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="izdeu">
+        <input class="name" type="text" placeholder="Search by name" />
+        <input class="country" type="text" placeholder="Search by country" />
+        <input class="genre" type="text" placeholder="Search by status" />
+        <button>Search</button>
+      </div>
+      <div class="main">
+        <!-- <div class="card">
+          <img src="" alt="" />
+          <h2>Aha</h2>
+          <p>Country</p>
+          <p>Genre</p>
+        </div> -->
+      </div>
+    </div>
+    <script>
+      const url = "https://api.jikan.moe/v4/anime";
+      const btn = document.querySelector("button");
+      const name = document.querySelector(".name");
+      const country = document.querySelector(".country");
+      const status = document.querySelector(".genre");
+      const box = document.querySelector(".main");
+
+      btn.addEventListener("click", async function () {
+        const promise = await fetch(url);
+        const data = await promise.json();
+        box.innerHTML = "";
+
+        for (let i = 0; i < data.data.length; i++) {
+          console.log(data.data[i].titles[1].type);
+
+          const currentName = data.data[i].title.toLowerCase().trim();
+          const currentCountry = data.data[i].titles[1].type.toLowerCase().trim() || "";
+          const currentStatus = data.data[i].status.toLowerCase().trim();
+          const naame = name.value.toLowerCase().trim();
+          const coountry = country.value.toLowerCase().trim();
+          const staatus = status.value.toLowerCase().trim();
+
+          const matched1 = currentName.includes(naame);
+          const matched2 = currentCountry.includes(coountry);
+          const matched3 = currentStatus.includes(staatus);
+
+          if (matched1 && matched2 && matched3) {
+            const card = document.createElement("div");
+            card.className = "card"; 
+            card.innerHTML = `<div class="card">
+          <img src="${data.data[i].images.jpg.image_url}" alt="" height = "200px" style="overflow: hidden; object-fit: cover;"/>
+          <h2 style = "padding-left: 10px">${data.data[i].title}</h2>
+          <p style = "padding-left: 10px; color: green">${data.data[i].status}</p>
+          <p style = "padding-left: 10px">${data.data[i].duration}</p>
+          <p style = "padding-left: 10px">${data.data[i].titles[1].type}</p>
+        </div>`;
+            box.appendChild(card);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
